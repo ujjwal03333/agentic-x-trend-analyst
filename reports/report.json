@@ -1,0 +1,1086 @@
+{
+  "tool_version": "0.1.0",
+  "source": "sample CSV (sample_tweets.csv)",
+  "llm_provider": "mock",
+  "llm_is_mock": true,
+  "replanned": false,
+  "run": {
+    "loaded": 20000,
+    "kept": 17771,
+    "dropped": 2229,
+    "kept_pct": 88.9
+  },
+  "funnel": [
+    {
+      "stage": "loaded",
+      "remaining": 20000
+    },
+    {
+      "stage": "relevance",
+      "dropped": 883,
+      "remaining": 19117
+    },
+    {
+      "stage": "spam",
+      "dropped": 1185,
+      "remaining": 17932
+    },
+    {
+      "stage": "bot",
+      "dropped": 124,
+      "remaining": 17808
+    },
+    {
+      "stage": "duplicate",
+      "dropped": 37,
+      "remaining": 17771
+    }
+  ],
+  "drops_by_tool": {
+    "bot": 124,
+    "duplicate": 37,
+    "relevance": 883,
+    "spam": 1185
+  },
+  "drops_by_reason": {
+    "spam:cashtag_stuffing": 686,
+    "too_short": 632,
+    "spam:cashtag_stuffing+shouting": 280,
+    "no_tracked_entity": 250,
+    "spam:cashtag_stuffing+hashtag_stuffing": 182,
+    "bot:feed_template": 95,
+    "near_duplicate": 34,
+    "bot:templated": 29,
+    "spam:cashtag_stuffing+promo_phrase": 26,
+    "spam:cashtag_stuffing+hashtag_stuffing+shouting": 7,
+    "spam:cashtag_stuffing+promo_phrase+hashtag_stuffing": 3,
+    "exact_duplicate": 3,
+    "non_english": 1,
+    "spam:promo_phrase+hashtag_stuffing": 1
+  },
+  "windows": {
+    "recent_start": "2019-03-18",
+    "recent_end": "2019-03-31",
+    "recent_posts": 2951,
+    "baseline_posts": 14820,
+    "first_day": "2019-01-01",
+    "days": 90
+  },
+  "volume_daily": [
+    {
+      "day": "2019-01-01",
+      "raw": 75,
+      "kept": 63
+    },
+    {
+      "day": "2019-01-02",
+      "raw": 376,
+      "kept": 337
+    },
+    {
+      "day": "2019-01-03",
+      "raw": 748,
+      "kept": 693
+    },
+    {
+      "day": "2019-01-04",
+      "raw": 305,
+      "kept": 274
+    },
+    {
+      "day": "2019-01-05",
+      "raw": 94,
+      "kept": 90
+    },
+    {
+      "day": "2019-01-06",
+      "raw": 98,
+      "kept": 88
+    },
+    {
+      "day": "2019-01-07",
+      "raw": 282,
+      "kept": 256
+    },
+    {
+      "day": "2019-01-08",
+      "raw": 233,
+      "kept": 205
+    },
+    {
+      "day": "2019-01-09",
+      "raw": 327,
+      "kept": 293
+    },
+    {
+      "day": "2019-01-10",
+      "raw": 253,
+      "kept": 218
+    },
+    {
+      "day": "2019-01-11",
+      "raw": 190,
+      "kept": 166
+    },
+    {
+      "day": "2019-01-12",
+      "raw": 113,
+      "kept": 106
+    },
+    {
+      "day": "2019-01-13",
+      "raw": 93,
+      "kept": 86
+    },
+    {
+      "day": "2019-01-14",
+      "raw": 154,
+      "kept": 139
+    },
+    {
+      "day": "2019-01-15",
+      "raw": 217,
+      "kept": 190
+    },
+    {
+      "day": "2019-01-16",
+      "raw": 205,
+      "kept": 182
+    },
+    {
+      "day": "2019-01-17",
+      "raw": 189,
+      "kept": 172
+    },
+    {
+      "day": "2019-01-18",
+      "raw": 403,
+      "kept": 364
+    },
+    {
+      "day": "2019-01-19",
+      "raw": 131,
+      "kept": 124
+    },
+    {
+      "day": "2019-01-20",
+      "raw": 100,
+      "kept": 97
+    },
+    {
+      "day": "2019-01-21",
+      "raw": 105,
+      "kept": 91
+    },
+    {
+      "day": "2019-01-22",
+      "raw": 200,
+      "kept": 167
+    },
+    {
+      "day": "2019-01-23",
+      "raw": 280,
+      "kept": 251
+    },
+    {
+      "day": "2019-01-24",
+      "raw": 241,
+      "kept": 221
+    },
+    {
+      "day": "2019-01-25",
+      "raw": 199,
+      "kept": 173
+    },
+    {
+      "day": "2019-01-26",
+      "raw": 90,
+      "kept": 78
+    },
+    {
+      "day": "2019-01-27",
+      "raw": 93,
+      "kept": 80
+    },
+    {
+      "day": "2019-01-28",
+      "raw": 226,
+      "kept": 196
+    },
+    {
+      "day": "2019-01-29",
+      "raw": 366,
+      "kept": 332
+    },
+    {
+      "day": "2019-01-30",
+      "raw": 588,
+      "kept": 541
+    },
+    {
+      "day": "2019-01-31",
+      "raw": 184,
+      "kept": 152
+    },
+    {
+      "day": "2019-02-01",
+      "raw": 323,
+      "kept": 280
+    },
+    {
+      "day": "2019-02-02",
+      "raw": 94,
+      "kept": 86
+    },
+    {
+      "day": "2019-02-03",
+      "raw": 95,
+      "kept": 87
+    },
+    {
+      "day": "2019-02-04",
+      "raw": 311,
+      "kept": 279
+    },
+    {
+      "day": "2019-02-05",
+      "raw": 281,
+      "kept": 250
+    },
+    {
+      "day": "2019-02-06",
+      "raw": 223,
+      "kept": 184
+    },
+    {
+      "day": "2019-02-07",
+      "raw": 215,
+      "kept": 191
+    },
+    {
+      "day": "2019-02-08",
+      "raw": 206,
+      "kept": 179
+    },
+    {
+      "day": "2019-02-09",
+      "raw": 74,
+      "kept": 66
+    },
+    {
+      "day": "2019-02-10",
+      "raw": 72,
+      "kept": 65
+    },
+    {
+      "day": "2019-02-11",
+      "raw": 195,
+      "kept": 160
+    },
+    {
+      "day": "2019-02-12",
+      "raw": 184,
+      "kept": 160
+    },
+    {
+      "day": "2019-02-13",
+      "raw": 203,
+      "kept": 167
+    },
+    {
+      "day": "2019-02-14",
+      "raw": 282,
+      "kept": 246
+    },
+    {
+      "day": "2019-02-15",
+      "raw": 171,
+      "kept": 142
+    },
+    {
+      "day": "2019-02-16",
+      "raw": 63,
+      "kept": 57
+    },
+    {
+      "day": "2019-02-17",
+      "raw": 56,
+      "kept": 50
+    },
+    {
+      "day": "2019-02-18",
+      "raw": 97,
+      "kept": 81
+    },
+    {
+      "day": "2019-02-19",
+      "raw": 179,
+      "kept": 154
+    },
+    {
+      "day": "2019-02-20",
+      "raw": 262,
+      "kept": 235
+    },
+    {
+      "day": "2019-02-21",
+      "raw": 273,
+      "kept": 233
+    },
+    {
+      "day": "2019-02-22",
+      "raw": 195,
+      "kept": 165
+    },
+    {
+      "day": "2019-02-23",
+      "raw": 61,
+      "kept": 53
+    },
+    {
+      "day": "2019-02-24",
+      "raw": 88,
+      "kept": 75
+    },
+    {
+      "day": "2019-02-25",
+      "raw": 176,
+      "kept": 143
+    },
+    {
+      "day": "2019-02-26",
+      "raw": 316,
+      "kept": 275
+    },
+    {
+      "day": "2019-02-27",
+      "raw": 235,
+      "kept": 214
+    },
+    {
+      "day": "2019-02-28",
+      "raw": 402,
+      "kept": 357
+    },
+    {
+      "day": "2019-03-01",
+      "raw": 478,
+      "kept": 433
+    },
+    {
+      "day": "2019-03-02",
+      "raw": 174,
+      "kept": 166
+    },
+    {
+      "day": "2019-03-03",
+      "raw": 144,
+      "kept": 133
+    },
+    {
+      "day": "2019-03-04",
+      "raw": 359,
+      "kept": 324
+    },
+    {
+      "day": "2019-03-05",
+      "raw": 348,
+      "kept": 311
+    },
+    {
+      "day": "2019-03-06",
+      "raw": 249,
+      "kept": 213
+    },
+    {
+      "day": "2019-03-07",
+      "raw": 294,
+      "kept": 268
+    },
+    {
+      "day": "2019-03-08",
+      "raw": 272,
+      "kept": 238
+    },
+    {
+      "day": "2019-03-09",
+      "raw": 99,
+      "kept": 91
+    },
+    {
+      "day": "2019-03-10",
+      "raw": 94,
+      "kept": 89
+    },
+    {
+      "day": "2019-03-11",
+      "raw": 262,
+      "kept": 233
+    },
+    {
+      "day": "2019-03-12",
+      "raw": 163,
+      "kept": 134
+    },
+    {
+      "day": "2019-03-13",
+      "raw": 257,
+      "kept": 224
+    },
+    {
+      "day": "2019-03-14",
+      "raw": 273,
+      "kept": 235
+    },
+    {
+      "day": "2019-03-15",
+      "raw": 476,
+      "kept": 430
+    },
+    {
+      "day": "2019-03-16",
+      "raw": 151,
+      "kept": 139
+    },
+    {
+      "day": "2019-03-17",
+      "raw": 105,
+      "kept": 100
+    },
+    {
+      "day": "2019-03-18",
+      "raw": 263,
+      "kept": 240
+    },
+    {
+      "day": "2019-03-19",
+      "raw": 395,
+      "kept": 352
+    },
+    {
+      "day": "2019-03-20",
+      "raw": 254,
+      "kept": 222
+    },
+    {
+      "day": "2019-03-21",
+      "raw": 325,
+      "kept": 294
+    },
+    {
+      "day": "2019-03-22",
+      "raw": 248,
+      "kept": 218
+    },
+    {
+      "day": "2019-03-23",
+      "raw": 120,
+      "kept": 108
+    },
+    {
+      "day": "2019-03-24",
+      "raw": 136,
+      "kept": 122
+    },
+    {
+      "day": "2019-03-25",
+      "raw": 361,
+      "kept": 328
+    },
+    {
+      "day": "2019-03-26",
+      "raw": 332,
+      "kept": 299
+    },
+    {
+      "day": "2019-03-27",
+      "raw": 259,
+      "kept": 225
+    },
+    {
+      "day": "2019-03-28",
+      "raw": 264,
+      "kept": 232
+    },
+    {
+      "day": "2019-03-29",
+      "raw": 228,
+      "kept": 196
+    },
+    {
+      "day": "2019-03-30",
+      "raw": 46,
+      "kept": 39
+    },
+    {
+      "day": "2019-03-31",
+      "raw": 81,
+      "kept": 76
+    }
+  ],
+  "spikes": [
+    {
+      "day": "2019-01-30",
+      "posts": 541,
+      "baseline_median": 172.5,
+      "robust_z": 4.01
+    }
+  ],
+  "sentiment": {
+    "overall": {
+      "n": 17771,
+      "bullish": {
+        "count": 4079,
+        "pct": 23.0,
+        "ci95": [
+          22.3,
+          23.6
+        ]
+      },
+      "neutral": {
+        "count": 9941,
+        "pct": 55.9,
+        "ci95": [
+          55.2,
+          56.7
+        ]
+      },
+      "bearish": {
+        "count": 3751,
+        "pct": 21.1,
+        "ci95": [
+          20.5,
+          21.7
+        ]
+      },
+      "net_pct_points": 1.9
+    },
+    "mean_compound": 0.007,
+    "by_ticker": {
+      "AAPL": {
+        "n": 3686,
+        "bullish": {
+          "count": 992,
+          "pct": 26.9,
+          "ci95": [
+            25.5,
+            28.4
+          ]
+        },
+        "neutral": {
+          "count": 1934,
+          "pct": 52.5,
+          "ci95": [
+            50.9,
+            54.1
+          ]
+        },
+        "bearish": {
+          "count": 760,
+          "pct": 20.6,
+          "ci95": [
+            19.3,
+            22.0
+          ]
+        },
+        "net_pct_points": 6.3
+      },
+      "AMZN": {
+        "n": 2397,
+        "bullish": {
+          "count": 677,
+          "pct": 28.2,
+          "ci95": [
+            26.5,
+            30.1
+          ]
+        },
+        "neutral": {
+          "count": 1290,
+          "pct": 53.8,
+          "ci95": [
+            51.8,
+            55.8
+          ]
+        },
+        "bearish": {
+          "count": 430,
+          "pct": 17.9,
+          "ci95": [
+            16.5,
+            19.5
+          ]
+        },
+        "net_pct_points": 10.3
+      },
+      "GOOG": {
+        "n": 987,
+        "bullish": {
+          "count": 279,
+          "pct": 28.3,
+          "ci95": [
+            25.5,
+            31.2
+          ]
+        },
+        "neutral": {
+          "count": 573,
+          "pct": 58.1,
+          "ci95": [
+            55.0,
+            61.1
+          ]
+        },
+        "bearish": {
+          "count": 135,
+          "pct": 13.7,
+          "ci95": [
+            11.7,
+            16.0
+          ]
+        },
+        "net_pct_points": 14.6
+      },
+      "MSFT": {
+        "n": 442,
+        "bullish": {
+          "count": 163,
+          "pct": 36.9,
+          "ci95": [
+            32.5,
+            41.5
+          ]
+        },
+        "neutral": {
+          "count": 229,
+          "pct": 51.8,
+          "ci95": [
+            47.2,
+            56.4
+          ]
+        },
+        "bearish": {
+          "count": 50,
+          "pct": 11.3,
+          "ci95": [
+            8.7,
+            14.6
+          ]
+        },
+        "net_pct_points": 25.6
+      },
+      "TSLA": {
+        "n": 10259,
+        "bullish": {
+          "count": 1968,
+          "pct": 19.2,
+          "ci95": [
+            18.4,
+            20.0
+          ]
+        },
+        "neutral": {
+          "count": 5915,
+          "pct": 57.7,
+          "ci95": [
+            56.7,
+            58.6
+          ]
+        },
+        "bearish": {
+          "count": 2376,
+          "pct": 23.2,
+          "ci95": [
+            22.4,
+            24.0
+          ]
+        },
+        "net_pct_points": -4.0
+      }
+    },
+    "recent": {
+      "n": 2951,
+      "bullish": {
+        "count": 699,
+        "pct": 23.7,
+        "ci95": [
+          22.2,
+          25.3
+        ]
+      },
+      "neutral": {
+        "count": 1742,
+        "pct": 59.0,
+        "ci95": [
+          57.2,
+          60.8
+        ]
+      },
+      "bearish": {
+        "count": 510,
+        "pct": 17.3,
+        "ci95": [
+          16.0,
+          18.7
+        ]
+      },
+      "net_pct_points": 6.4
+    },
+    "baseline": {
+      "n": 14820,
+      "bullish": {
+        "count": 3380,
+        "pct": 22.8,
+        "ci95": [
+          22.1,
+          23.5
+        ]
+      },
+      "neutral": {
+        "count": 8199,
+        "pct": 55.3,
+        "ci95": [
+          54.5,
+          56.1
+        ]
+      },
+      "bearish": {
+        "count": 3241,
+        "pct": 21.9,
+        "ci95": [
+          21.2,
+          22.5
+        ]
+      },
+      "net_pct_points": 0.9
+    },
+    "bullish_share_shift_z": 1.04,
+    "bearish_share_shift_z": -5.58
+  },
+  "emerging_terms": [
+    {
+      "term": "card",
+      "z": 7.94,
+      "recent_count": 34,
+      "baseline_count": 14,
+      "recent_per_1k_posts": 11.5,
+      "baseline_per_1k_posts": 0.9,
+      "example_post": "A new kind of credit card??? Created by #Apple and not a bank??? It literally says issued by Goldman Sachs Bank... $AAPL #AppleEvent",
+      "example_engagement": 48
+    },
+    {
+      "term": "judge",
+      "z": 7.4,
+      "recent_count": 33,
+      "baseline_count": 22,
+      "recent_per_1k_posts": 11.2,
+      "baseline_per_1k_posts": 1.5,
+      "example_post": "JUST IN: Tesla victorious after judge dismisses $TSLA lawsuit claiming Model 3 production fraud",
+      "example_engagement": 673
+    },
+    {
+      "term": "tv",
+      "z": 6.38,
+      "recent_count": 32,
+      "baseline_count": 34,
+      "recent_per_1k_posts": 10.8,
+      "baseline_per_1k_posts": 2.3,
+      "example_post": "$AAPL has 250 billion dollars and the best thing they can do is come out with a TV service and a credit card. I wish I worked in $AAPL R&D department.",
+      "example_engagement": 33
+    },
+    {
+      "term": "credit card",
+      "z": 5.7,
+      "recent_count": 18,
+      "baseline_count": 9,
+      "recent_per_1k_posts": 6.1,
+      "baseline_per_1k_posts": 0.6,
+      "example_post": "A new kind of credit card??? Created by #Apple and not a bank??? It literally says issued by Goldman Sachs Bank... $AAPL #AppleEvent",
+      "example_engagement": 48
+    },
+    {
+      "term": "q1",
+      "z": 5.54,
+      "recent_count": 52,
+      "baseline_count": 104,
+      "recent_per_1k_posts": 17.6,
+      "baseline_per_1k_posts": 7.0,
+      "example_post": "In Q4, $TSLA delivered 90,956 cars. It had revenues of $7.225 billion, and a GAAP profit of $139.5 million. Who thinks Tesla will exceed, or even match, any of those numbers in Q1? The only things growing at Tesla are th",
+      "example_engagement": 176
+    },
+    {
+      "term": "nathan",
+      "z": 5.33,
+      "recent_count": 20,
+      "baseline_count": 2,
+      "recent_per_1k_posts": 6.8,
+      "baseline_per_1k_posts": 0.1,
+      "example_post": "$TSLA rallying on news that Judge Nathan could skewer Musk's nuts and roast them on an open fire by week's end",
+      "example_engagement": 43
+    },
+    {
+      "term": "streaming",
+      "z": 5.24,
+      "recent_count": 26,
+      "baseline_count": 34,
+      "recent_per_1k_posts": 8.8,
+      "baseline_per_1k_posts": 2.3,
+      "example_post": "Apple made room now for the amazing Disney streaming app. We know Apple TV is NOT a Netflix killer. If anything Disney+ will be core to Apple TVs success. Disney is the next streaming giant. Now Apple. $dis $aapl",
+      "example_engagement": 29
+    },
+    {
+      "term": "contempt",
+      "z": 5.15,
+      "recent_count": 22,
+      "baseline_count": 25,
+      "recent_per_1k_posts": 7.5,
+      "baseline_per_1k_posts": 1.7,
+      "example_post": "1/ A few observations about the SEC's contempt motion. First, while both $TSLA and Musk were sued back in September, and both signed consent judgments, the SEC has filed its motion only against Musk.",
+      "example_engagement": 112
+    },
+    {
+      "term": "deliver",
+      "z": 4.93,
+      "recent_count": 23,
+      "baseline_count": 30,
+      "recent_per_1k_posts": 7.8,
+      "baseline_per_1k_posts": 2.0,
+      "example_post": "My answer: minimal 1K Tesla deliver/day in #China now. 4 major Cities:Beijing 250Shanghai 200Guangzhou +Shenzhen 250Other cities:Etc. Tianjin+Ningbo+Xi'an 50Home Delivery(24hrs) 250I am very conservative, Beijing did alm",
+      "example_engagement": 530
+    },
+    {
+      "term": "google",
+      "z": 4.84,
+      "recent_count": 54,
+      "baseline_count": 126,
+      "recent_per_1k_posts": 18.3,
+      "baseline_per_1k_posts": 8.5,
+      "example_post": "Fun with Google autocomplete. $tsla",
+      "example_engagement": 138
+    }
+  ],
+  "hashtags": [
+    {
+      "hashtag": "#tesla",
+      "posts": 461,
+      "recent_per_1k_posts": 33.2,
+      "baseline_per_1k_posts": 24.5
+    },
+    {
+      "hashtag": "#stocks",
+      "posts": 149,
+      "recent_per_1k_posts": 6.8,
+      "baseline_per_1k_posts": 8.7
+    },
+    {
+      "hashtag": "#apple",
+      "posts": 138,
+      "recent_per_1k_posts": 7.1,
+      "baseline_per_1k_posts": 7.9
+    },
+    {
+      "hashtag": "#model3",
+      "posts": 101,
+      "recent_per_1k_posts": 6.1,
+      "baseline_per_1k_posts": 5.6
+    },
+    {
+      "hashtag": "#elliottwave",
+      "posts": 94,
+      "recent_per_1k_posts": 4.4,
+      "baseline_per_1k_posts": 5.5
+    },
+    {
+      "hashtag": "#amazon",
+      "posts": 67,
+      "recent_per_1k_posts": 1.4,
+      "baseline_per_1k_posts": 4.3
+    },
+    {
+      "hashtag": "#china",
+      "posts": 65,
+      "recent_per_1k_posts": 4.7,
+      "baseline_per_1k_posts": 3.4
+    },
+    {
+      "hashtag": "#stockmarket",
+      "posts": 54,
+      "recent_per_1k_posts": 1.4,
+      "baseline_per_1k_posts": 3.4
+    },
+    {
+      "hashtag": "#trading",
+      "posts": 51,
+      "recent_per_1k_posts": 3.0,
+      "baseline_per_1k_posts": 2.8
+    },
+    {
+      "hashtag": "#modely",
+      "posts": 50,
+      "recent_per_1k_posts": 2.7,
+      "baseline_per_1k_posts": 2.8
+    }
+  ],
+  "accounts": {
+    "ranked": [
+      {
+        "author": "TESLAcharts",
+        "posts": 144,
+        "total_engagement": 13356,
+        "engagement_per_post": 92.8,
+        "best_post_engagement": 544,
+        "share_of_all_engagement_pct": 6.33
+      },
+      {
+        "author": "GerberKawasaki",
+        "posts": 59,
+        "total_engagement": 10899,
+        "engagement_per_post": 184.7,
+        "best_post_engagement": 878,
+        "share_of_all_engagement_pct": 5.16
+      },
+      {
+        "author": "vincent13031925",
+        "posts": 39,
+        "total_engagement": 7916,
+        "engagement_per_post": 203.0,
+        "best_post_engagement": 1289,
+        "share_of_all_engagement_pct": 3.75
+      },
+      {
+        "author": "PlugInFUD",
+        "posts": 223,
+        "total_engagement": 7234,
+        "engagement_per_post": 32.4,
+        "best_post_engagement": 321,
+        "share_of_all_engagement_pct": 3.43
+      },
+      {
+        "author": "Polixenes13",
+        "posts": 153,
+        "total_engagement": 4401,
+        "engagement_per_post": 28.8,
+        "best_post_engagement": 194,
+        "share_of_all_engagement_pct": 2.09
+      },
+      {
+        "author": "evdefender",
+        "posts": 185,
+        "total_engagement": 3883,
+        "engagement_per_post": 21.0,
+        "best_post_engagement": 216,
+        "share_of_all_engagement_pct": 1.84
+      },
+      {
+        "author": "QTRResearch",
+        "posts": 22,
+        "total_engagement": 3568,
+        "engagement_per_post": 162.2,
+        "best_post_engagement": 490,
+        "share_of_all_engagement_pct": 1.69
+      },
+      {
+        "author": "orthereaboot",
+        "posts": 84,
+        "total_engagement": 3482,
+        "engagement_per_post": 41.5,
+        "best_post_engagement": 491,
+        "share_of_all_engagement_pct": 1.65
+      },
+      {
+        "author": "ValueAnalyst1",
+        "posts": 66,
+        "total_engagement": 3330,
+        "engagement_per_post": 50.5,
+        "best_post_engagement": 369,
+        "share_of_all_engagement_pct": 1.58
+      },
+      {
+        "author": "markbspiegel",
+        "posts": 54,
+        "total_engagement": 2983,
+        "engagement_per_post": 55.2,
+        "best_post_engagement": 250,
+        "share_of_all_engagement_pct": 1.41
+      }
+    ],
+    "accounts": 4548,
+    "total_engagement": 211068,
+    "top10_share_pct": 28.9,
+    "min_posts_for_ranking": 3
+  },
+  "tickers": [
+    {
+      "ticker": "TSLA",
+      "posts": 10259,
+      "share_pct": 57.7,
+      "recent_posts": 1618,
+      "engagement": 172720
+    },
+    {
+      "ticker": "AAPL",
+      "posts": 3686,
+      "share_pct": 20.7,
+      "recent_posts": 607,
+      "engagement": 22729
+    },
+    {
+      "ticker": "AMZN",
+      "posts": 2397,
+      "share_pct": 13.5,
+      "recent_posts": 452,
+      "engagement": 11962
+    },
+    {
+      "ticker": "GOOG",
+      "posts": 987,
+      "share_pct": 5.6,
+      "recent_posts": 215,
+      "engagement": 4572
+    },
+    {
+      "ticker": "MSFT",
+      "posts": 442,
+      "share_pct": 2.5,
+      "recent_posts": 59,
+      "engagement": 1664
+    }
+  ],
+  "checks": [
+    {
+      "name": "accounting",
+      "passed": true,
+      "severity": "error",
+      "message": "loaded 20000 = kept 17771 + dropped 2229"
+    },
+    {
+      "name": "retention_band",
+      "passed": true,
+      "severity": "warn",
+      "message": "retention 88.9% is inside [30%, 97%]"
+    },
+    {
+      "name": "minimum_posts",
+      "passed": true,
+      "severity": "error",
+      "message": "17771 kept posts, need at least 200 for trend statistics"
+    },
+    {
+      "name": "calendar_gaps",
+      "passed": true,
+      "severity": "warn",
+      "message": "no empty days in the window"
+    },
+    {
+      "name": "summary_grounding",
+      "passed": true,
+      "severity": "warn",
+      "message": "every number in the template brief appears in the facts"
+    }
+  ],
+  "brief": {
+    "provider": "mock",
+    "is_mock": true,
+    "text": "_Mock summariser (deterministic template over computed facts, no language model)._\n\n- **Volume.** 17,771 of 20,000 posts (88.9%) passed the agent's filters, spread over 90 days (2019-01-01 to 2019-03-31). The strongest spike was 2019-01-30 with 541 posts against a trailing median of 172.5 (robust z = 4.01).\n- **Sentiment.** 23.0% bullish, 55.9% neutral and 21.1% bearish (net +1.9 points). The most bullish ticker was MSFT (net +25.6) and the most bearish was TSLA (net -4.0). In the last 14 days net sentiment was +6.4 points against +0.9 before.\n- **Emerging topics.** Since 2019-03-18 the terms rising fastest against the earlier baseline were 'card' (z = 7.94), 'judge' (z = 7.4), 'tv' (z = 6.38), 'credit card' (z = 5.7).\n  - Most engaged post on 'card' (48 engagement): \"A new kind of credit card??? Created by #Apple and not a bank??? It literally says issued by Goldman Sachs Bank... $AAPL #AppleEvent\"\n- **Accounts.** @TESLAcharts led on engagement with 13,356 across 144 posts (6.33% of all engagement). The ten most engaged accounts together hold 28.9% of it, so attention is concentrated in a few voices.\n- **Caveat.** Filters removed 2,229 posts; sentiment is a lexicon baseline (macro-F1 0.633 on a labelled set), so treat shares as indicative, not exact."
+  }
+}

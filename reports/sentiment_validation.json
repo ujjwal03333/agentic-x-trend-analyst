@@ -1,0 +1,29 @@
+{
+  "n": 2388,
+  "accuracy": 0.702,
+  "macro_f1": 0.633,
+  "majority_baseline": {
+    "label": "neutral",
+    "accuracy": 0.656
+  },
+  "per_class": {
+    "bullish": {
+      "precision": 0.569,
+      "recall": 0.621,
+      "f1": 0.594,
+      "support": 475.0
+    },
+    "neutral": {
+      "precision": 0.806,
+      "recall": 0.757,
+      "f1": 0.781,
+      "support": 1566.0
+    },
+    "bearish": {
+      "precision": 0.491,
+      "recall": 0.565,
+      "f1": 0.525,
+      "support": 347.0
+    }
+  }
+}

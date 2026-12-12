@@ -1,0 +1,261 @@
+{
+  "goal": "Find what is trending in a batch of public posts, how people feel and who drives it.",
+  "source": "sample CSV (sample_tweets.csv)",
+  "replanned": false,
+  "plan": [
+    {
+      "id": "load_posts",
+      "kind": "load",
+      "description": "Read posts from the chosen source."
+    },
+    {
+      "id": "filter_relevance",
+      "kind": "filter",
+      "description": "On-topic (tracked ticker or keyword), English, enough content words."
+    },
+    {
+      "id": "filter_spam",
+      "kind": "filter",
+      "description": "Additive rule score: cashtag stuffing, link spam, promo phrases, shouting."
+    },
+    {
+      "id": "filter_bot",
+      "kind": "filter",
+      "description": "Author behaviour in the batch: posting rate, templated text, link-only posts."
+    },
+    {
+      "id": "filter_duplicate",
+      "kind": "filter",
+      "description": "Earliest copy wins; exact and near duplicates (shingle Jaccard) are dropped."
+    },
+    {
+      "id": "check_filters",
+      "kind": "check",
+      "description": "Verify accounting and retention; relax filters once if too much was dropped."
+    },
+    {
+      "id": "score_sentiment",
+      "kind": "analyze",
+      "description": "Lexicon sentiment for each kept post."
+    },
+    {
+      "id": "analyze_trends",
+      "kind": "analyze",
+      "description": "Volume and spikes, sentiment shares, emerging terms, hashtags, top accounts."
+    },
+    {
+      "id": "write_brief",
+      "kind": "generate",
+      "description": "LLM (or mock) writes the brief from facts."
+    },
+    {
+      "id": "check_brief",
+      "kind": "check",
+      "description": "Flag any number in the brief that is not a fact."
+    },
+    {
+      "id": "write_report",
+      "kind": "report",
+      "description": "Write report, charts, decision trail, trace."
+    }
+  ],
+  "steps": [
+    {
+      "step": "load_posts",
+      "kind": "load",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:54+00:00",
+      "duration_ms": 1.2,
+      "attempt": 1,
+      "detail": {
+        "source": "sample CSV (sample_tweets.csv)",
+        "posts": 20000,
+        "first_day": "2019-01-01",
+        "last_day": "2019-03-31"
+      }
+    },
+    {
+      "step": "filter_relevance",
+      "kind": "filter",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:54+00:00",
+      "duration_ms": 320.0,
+      "attempt": 1,
+      "detail": {
+        "in": 20000,
+        "dropped": 883,
+        "out": 19117,
+        "top_reasons": {
+          "too_short": 632,
+          "no_tracked_entity": 250,
+          "non_english": 1
+        }
+      }
+    },
+    {
+      "step": "filter_spam",
+      "kind": "filter",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:55+00:00",
+      "duration_ms": 335.7,
+      "attempt": 1,
+      "detail": {
+        "in": 19117,
+        "dropped": 1185,
+        "out": 17932,
+        "top_reasons": {
+          "spam:cashtag_stuffing": 686,
+          "spam:cashtag_stuffing+shouting": 280,
+          "spam:cashtag_stuffing+hashtag_stuffing": 182
+        }
+      }
+    },
+    {
+      "step": "filter_bot",
+      "kind": "filter",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:55+00:00",
+      "duration_ms": 244.5,
+      "attempt": 1,
+      "detail": {
+        "in": 17932,
+        "dropped": 124,
+        "out": 17808,
+        "top_reasons": {
+          "bot:feed_template": 95,
+          "bot:templated": 29
+        }
+      }
+    },
+    {
+      "step": "filter_duplicate",
+      "kind": "filter",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:55+00:00",
+      "duration_ms": 887.4,
+      "attempt": 1,
+      "detail": {
+        "in": 17808,
+        "dropped": 37,
+        "out": 17771,
+        "top_reasons": {
+          "near_duplicate": 34,
+          "exact_duplicate": 3
+        }
+      }
+    },
+    {
+      "step": "check_filters",
+      "kind": "check",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:56+00:00",
+      "duration_ms": 0.1,
+      "attempt": 1,
+      "detail": {
+        "checks": {
+          "accounting": "loaded 20000 = kept 17771 + dropped 2229",
+          "retention_band": "retention 88.9% is inside [30%, 97%]",
+          "minimum_posts": "17771 kept posts, need at least 200 for trend statistics"
+        }
+      }
+    },
+    {
+      "step": "score_sentiment",
+      "kind": "analyze",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:56+00:00",
+      "duration_ms": 480.3,
+      "attempt": 1,
+      "detail": {
+        "scored": 17771,
+        "labels": {
+          "bearish": 3751,
+          "neutral": 9941,
+          "bullish": 4079
+        }
+      }
+    },
+    {
+      "step": "analyze_trends",
+      "kind": "analyze",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:57+00:00",
+      "duration_ms": 533.1,
+      "attempt": 1,
+      "detail": {
+        "days": 90,
+        "spikes": 1,
+        "emerging_terms": 10,
+        "calendar": "no empty days in the window"
+      }
+    },
+    {
+      "step": "write_brief",
+      "kind": "generate",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:57+00:00",
+      "duration_ms": 0.2,
+      "attempt": 1,
+      "detail": {
+        "provider": "mock",
+        "is_mock": true,
+        "chars": 1271
+      }
+    },
+    {
+      "step": "check_brief",
+      "kind": "check",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:57+00:00",
+      "duration_ms": 0.1,
+      "attempt": 1,
+      "detail": {
+        "ungrounded_numbers": []
+      }
+    },
+    {
+      "step": "write_report",
+      "kind": "report",
+      "status": "ok",
+      "started_at": "2026-12-12T10:34:57+00:00",
+      "duration_ms": 582.0,
+      "attempt": 1,
+      "detail": {
+        "written": true,
+        "out_dir": "reports"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "accounting",
+      "passed": true,
+      "severity": "error",
+      "message": "loaded 20000 = kept 17771 + dropped 2229"
+    },
+    {
+      "name": "retention_band",
+      "passed": true,
+      "severity": "warn",
+      "message": "retention 88.9% is inside [30%, 97%]"
+    },
+    {
+      "name": "minimum_posts",
+      "passed": true,
+      "severity": "error",
+      "message": "17771 kept posts, need at least 200 for trend statistics"
+    },
+    {
+      "name": "calendar_gaps",
+      "passed": true,
+      "severity": "warn",
+      "message": "no empty days in the window"
+    },
+    {
+      "name": "summary_grounding",
+      "passed": true,
+      "severity": "warn",
+      "message": "every number in the template brief appears in the facts"
+    }
+  ]
+}
